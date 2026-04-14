@@ -88,6 +88,22 @@ async function sendVerificationEmail(email, token) {
   }
 }
 
+// Health check (also used for keep-alive pings)
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+// Keep-alive: self-ping every 14 min to prevent Render free tier cold starts
+const SELF_URL = process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`;
+setInterval(async () => {
+  try {
+    await fetch(`${SELF_URL}/api/health`);
+    console.log('💓 Keep-alive ping sent');
+  } catch (e) {
+    console.warn('⚠️ Keep-alive ping failed:', e.message);
+  }
+}, 14 * 60 * 1000);
+
 // Auth Middleware
 const authenticate = (req, res, next) => {
   const token = req.headers['authorization']?.split(' ')[1];
