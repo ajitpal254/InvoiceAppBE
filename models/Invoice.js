@@ -1,4 +1,4 @@
-﻿import mongoose from 'mongoose';
+import mongoose from 'mongoose';
 
 const itemSchema = new mongoose.Schema({
   description: String,
@@ -20,6 +20,10 @@ const invoiceSchema = new mongoose.Schema({
   notes: String,
   paymentInfo: String,
   subtotal: Number,
+  discountDesc: String,
+  discountType: String,
+  discountValue: Number,
+  discountAmount: Number,
   taxAmount: Number,
   grandTotal: Number
 }, { timestamps: true });
